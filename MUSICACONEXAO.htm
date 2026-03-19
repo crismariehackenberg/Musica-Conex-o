@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Música & Conexão - Uma experiência coletiva que vai além do home office. Aprenda a cantar em grupo com MPB dos anos 80.">
+    <meta name="keywords" content="música, coral, canto em grupo, MPB, anos 80, projeto musical">
+    <title>MÚSICA&CONEXÃO - Energia que conecta mais pessoas</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ==================== RESET & VARIABLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Cores principais */
+            --primary-gradient: linear-gradient(135deg, #FF4500 0%, #FF6B35 100%);
+            --primary-red: #FF4500;
+            --primary-orange: #FF6B35;
+            --white: #FFFFFF;
+            --black: #1A1A1A;
+            --gray-light: #F5F5F5;
+            --gray-medium: #CCCCCC;
+            --gray-dark: #666666;
+
+            /* Tipografia */
+            --font-title: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+
+            /* Espaçamentos */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 3rem;
+            --spacing-xl: 4rem;
+
+            /* Transições */
+            --transition-fast: 0.2s ease;
+            --transition-medium: 0.4s ease;
+            --transition-slow: 0.6s ease;
+
+            /* Bordas */
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: var(--black);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ==================== UTILITY CLASSES ==================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        .section {
+            padding: var(--spacing-xl) 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity var(--transition-slow), transform var(--transition-slow);
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: var(--spacing-md);
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--gray-dark);
+            margin-bottom: var(--spacing-lg);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            transition: all var(--transition-medium);
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary-red);
+            box-shadow: 0 4px 15px rgba(255, 69, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 69, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--primary-gradient);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 69, 0, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 69, 0, 0.4);
+        }
+
+        /* ==================== HEADER / NAVIGATION ==================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all var(--transition-medium);
+        }
+
+        .header.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-md);
+        }
+
+        .nav-link {
+            font-family: var(--font-title);
+            font-weight: 600;
+            color: var(--black);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary-gradient);
+            transition: width var(--transition-medium);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-red);
+            border-radius: 3px;
+            transition: all var(--transition-fast);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-gradient);
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            max-width: 900px;
+            padding: var(--spacing-md);
+        }
+
+        .hero-logo {
+            font-family: var(--font-title);
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: var(--spacing-sm);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-tagline {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: var(--spacing-lg);
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.8s backwards;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .hero-feature i {
+            font-size: 1.5rem;
+        }
+
+        /* ==================== ABOUT SECTION ==================== */
+        .about {
+            background: var(--gray-light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .about-card {
+            background: var(--white);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .about-card-icon {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .about-card-title {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            color: var(--primary-red);
+        }
+
+        .about-card-text {
+            color: var(--gray-dark);
+            line-height: 1.8;
+        }
+
+        /* ==================== PHASES SECTION ==================== */
+        .phases {
+            background: var(--white);
+        }
+
+        .phases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .phase-card {
+            position: relative;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-lg);
+            background: var(--white);
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all var(--transition-medium);
+        }
+
+        .phase-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--border-radius-lg);
+            padding: 3px;
+            background: var(--primary-gradient);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity var(--transition-medium);
+        }
+
+        .phase-card:hover::before {
+            opacity: 1;
+        }
+
+        .phase-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 69, 0, 0.2);
+        }
+
+        .phase-number {
+            font-family: var(--font-title);
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .phase-title {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            color: var(--black);
+        }
+
+        .phase-description {
+            color: var(--gray-dark);
+            line-height: 1.8;
+        }
+
+        /* ==================== REPERTOIRE SECTION ==================== */
+        .repertoire {
+            background: linear-gradient(135deg, rgba(255, 69, 0, 0.05) 0%, rgba(255, 107, 53, 0.05) 100%);
+        }
+
+        .repertoire-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-lg);
+        }
+
+        .song-card {
+            background: var(--white);
+            padding: var(--spacing-sm);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all var(--transition-medium);
+            cursor: pointer;
+        }
+
+        .song-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 20px rgba(255, 69, 0, 0.15);
+        }
+
+        .song-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .song-title {
+            font-family: var(--font-title);
+            font-weight: 600;
+            color: var(--black);
+            font-size: 1rem;
+        }
+
+        /* ==================== VIDEO SECTION ==================== */
+        .video {
+            background: var(--white);
+        }
+
+        .video-container {
+            max-width: 900px;
+            margin: var(--spacing-lg) auto 0;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            position: relative;
+            aspect-ratio: 16/9;
+            background: var(--gray-light);
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(255, 69, 0, 0.1) 0%, rgba(255, 107, 53, 0.1) 100%);
+            color: var(--primary-red);
+            font-family: var(--font-title);
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+            padding: var(--spacing-md);
+        }
+
+        .video-placeholder i {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-sm);
+            opacity: 0.7;
+        }
+
+        .video-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ==================== AUDIO/PODCAST SECTION ==================== */
+        .podcast {
+            background: var(--gray-light);
+        }
+
+        .podcast-player {
+            max-width: 700px;
+            margin: var(--spacing-lg) auto 0;
+            background: var(--white);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .podcast-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .podcast-icon {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-gradient);
+            border-radius: var(--border-radius);
+            color: var(--white);
+            font-size: 2.5rem;
+        }
+
+        .podcast-info h3 {
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .podcast-info p {
+            color: var(--gray-dark);
+            font-size: 0.9rem;
+        }
+
+        .audio-player {
+            width: 100%;
+            height: 50px;
+            border-radius: var(--border-radius);
+            outline: none;
+        }
+
+        .audio-player::-webkit-media-controls-panel {
+            background: var(--gray-light);
+        }
+
+        .audio-placeholder {
+            text-align: center;
+            padding: var(--spacing-md);
+            background: linear-gradient(135deg, rgba(255, 69, 0, 0.05) 0%, rgba(255, 107, 53, 0.05) 100%);
+            border-radius: var(--border-radius);
+            color: var(--gray-dark);
+        }
+
+        .audio-placeholder i {
+            font-size: 3rem;
+            color: var(--primary-orange);
+            margin-bottom: var(--spacing-sm);
+            display: block;
+        }
+
+        /* ==================== FORM SECTION ==================== */
+        .form-section {
+            background: var(--white);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: var(--spacing-lg) auto 0;
+            background: var(--white);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-intro {
+            text-align: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-intro h3 {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .form-intro p {
+            color: var(--gray-dark);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .form-button-container {
+            text-align: center;
+            margin-top: var(--spacing-md);
+        }
+
+        .form-iframe {
+            width: 100%;
+            height: 800px;
+            border: none;
+            border-radius: var(--border-radius);
+            margin-top: var(--spacing-md);
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: var(--black);
+            color: var(--white);
+            padding: var(--spacing-lg) 0 var(--spacing-md);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer-section h3 {
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            line-height: 2;
+            display: block;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-orange);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-sm);
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: all var(--transition-medium);
+        }
+
+        .social-link:hover {
+            background: var(--primary-gradient);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--spacing-md);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        @media (max-width: 768px) {
+            :root {
+                --spacing-xl: 3rem;
+                --spacing-lg: 2rem;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: var(--white);
+                width: 100%;
+                padding: var(--spacing-md);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transition: left var(--transition-medium);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hero-logo {
+                font-size: 2.5rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .repertoire-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-iframe {
+                height: 1000px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-logo {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .phase-number {
+                font-size: 2rem;
+            }
+
+            .phase-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="logo">MÚSICA&CONEXÃO</a>
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#inicio" class="nav-link">Início</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                    <li><a href="#fases" class="nav-link">Fases</a></li>
+                    <li><a href="#repertorio" class="nav-link">Repertório</a></li>
+                    <li><a href="#video" class="nav-link">Vídeo</a></li>
+                    <li><a href="#podcast" class="nav-link">Podcast</a></li>
+                    <li><a href="#inscricao" class="nav-link">Inscrição</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-logo">MÚSICA&CONEXÃO</h1>
+            <p class="hero-tagline">Energia que conecta mais pessoas</p>
+            <p class="hero-description">
+                Uma experiência coletiva que vai além do home office. Aprenda a cantar em grupo, crie um medley com MPB dos anos 80 e descubra sua voz — sem precisar de experiência musical.
+            </p>
+            <div class="hero-cta">
+                <a href="#inscricao" class="btn btn-primary">Faça sua inscrição</a>
+                <a href="#sobre" class="btn btn-secondary">Saiba mais</a>
+            </div>
+            <div class="hero-features">
+                <div class="hero-feature">
+                    <i class="fas fa-music"></i>
+                    <span>9 músicas MPB</span>
+                </div>
+                <div class="hero-feature">
+                    <i class="fas fa-users"></i>
+                    <span>Canto em grupo</span>
+                </div>
+                <div class="hero-feature">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Sem experiência necessária</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="sobre" class="section about">
+        <div class="container">
+            <h2 class="section-title">Por que cantar juntos?</h2>
+            <p class="section-subtitle">
+                A música tem o poder de unir pessoas, despertar emoções e criar conexões genuínas. No Música & Conexão, você vai descobrir sua voz e fazer parte de algo maior.
+            </p>
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="about-card-title">Conexão Humana</h3>
+                    <p class="about-card-text">
+                        Cantar em grupo fortalece laços, cria empatia e desenvolve habilidades de escuta e colaboração. Uma experiência que vai além da música.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <i class="fas fa-microphone-alt"></i>
+                    </div>
+                    <h3 class="about-card-title">Descubra Sua Voz</h3>
+                    <p class="about-card-text">
+                        Aprenda técnicas simples de canto, identifique sua região vocal e ganhe confiança para expressar-se através da música.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="about-card-title">Resultado Profissional</h3>
+                    <p class="about-card-text">
+                        O projeto culmina em um medley gravado profissionalmente em áudio e vídeo, celebrando a contribuição única de cada participante.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PHASES SECTION ==================== -->
+    <section id="fases" class="section phases">
+        <div class="container">
+            <h2 class="section-title">Nossa Jornada Musical</h2>
+            <p class="section-subtitle">
+                O projeto está dividido em três fases complementares que vão guiá-lo desde os primeiros passos até a apresentação final.
+            </p>
+            <div class="phases-grid">
+                <div class="phase-card">
+                    <div class="phase-number">01</div>
+                    <h3 class="phase-title">Aprender</h3>
+                    <p class="phase-description">
+                        Descubra sua voz, desenvolva o ouvido musical e aprenda as melodias e harmonias do repertório. Bases de estudo personalizadas e aulas didáticas guiam seu aprendizado.
+                    </p>
+                </div>
+                <div class="phase-card">
+                    <div class="phase-number">02</div>
+                    <h3 class="phase-title">Gravar</h3>
+                    <p class="phase-description">
+                        Grave sua parte do arranjo vocal em um processo colaborativo. Cada voz contribui para criar o medley coletivo, formando uma única experiência musical.
+                    </p>
+                </div>
+                <div class="phase-card">
+                    <div class="phase-number">03</div>
+                    <h3 class="phase-title">Celebrar</h3>
+                    <p class="phase-description">
+                        Celebre o resultado em um evento especial! Assista ao vídeo final, compartilhe sua conquista e conecte-se com os demais participantes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== REPERTOIRE SECTION ==================== -->
+    <section id="repertorio" class="section repertoire">
+        <div class="container">
+            <h2 class="section-title">Nosso Medley Musical</h2>
+            <p class="section-subtitle">
+                9 músicas icônicas da MPB dos anos 80 cantadas em sequência, formando uma única experiência musical emocionante.
+            </p>
+            <div class="repertoire-grid">
+                <div class="song-card">
+                    <div class="song-icon"><i class="fas fa-music"></i></div>
+                    <div class="song-title">Primeiros Erros</div>
+                </div>
+                <div class="song-card">
+                    <div class="song-icon"><i class="fas fa-music"></i></div>
+                    <div class="song-title">Lágrimas e Chuva</div>
+                </div>
+                <div class="song-card">
+                    <div class="song-icon"><i class="fas fa-music"></i></div>
+                    <div class="song-title">Será</div>
+                </div>
+                <div class="song-card">
+                    <div class="song-icon"><i class="fas fa-music"></i></div>
+                    <div class="song-title">Planeta Sonho</div>
+                </div>
+                <div class="song-card">
+                    <div class="song-icon"><i class="fas fa-music"></i></div>
+                    <div class="song-title">Eva</div>
+                </div>
+                <div class="song-card">
+                    <div class="song-icon"><i class="fas fa-music"></i></div>
+                    <div class="song-title">A Francesa</div>
+                </div>
+                <div class="song-card">
+                    <div class="song-icon"><i class="fas fa-music"></i></div>
+                    <div class="song-title">Flagra</div>
+                </div>
+                <div class="song-card">
+                    <div class="song-icon"><i class="fas fa-music"></i></div>
+                    <div class="song-title">Toda Forma de Amor</div>
+                </div>
+                <div class="song-card">
+                    <div class="song-icon"><i class="fas fa-music"></i></div>
+                    <div class="song-title">Whisky a Go-Go</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VIDEO SECTION ==================== -->
+    <section id="video" class="section video">
+        <div class="container">
+            <h2 class="section-title">Vídeo de Apresentação</h2>
+            <p class="section-subtitle">
+                Assista ao vídeo e conheça melhor o projeto, os bastidores e o que espera por você nesta jornada musical.
+            </p>
+            <div class="video-container">
+                <!-- YouTube Video: Música & Conexão -->
+                <iframe class="video-iframe" 
+                        src="https://www.youtube.com/embed/92LEQIJYAws?controls=1&modestbranding=1&rel=0" 
+                        frameborder="0"
+                        width="100%"
+                        height="100%"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== AUDIO/PODCAST SECTION ==================== -->
+    <section id="podcast" class="section podcast">
+        <div class="container">
+            <h2 class="section-title">Podcast: Música & Conexão</h2>
+            <p class="section-subtitle">
+                Ouça nosso podcast e descubra um medley curtinho como uma degustação das músicas do projeto.
+            </p>
+            <div class="podcast-player">
+                <div class="podcast-header">
+                    <div class="podcast-icon">
+                        <i class="fas fa-podcast"></i>
+                    </div>
+                    <div class="podcast-info">
+                        <h3>Episódio 1: Bem-vindos ao Projeto</h3>
+                        <p>Conheça a proposta, os objetivos e o que espera por você</p>
+                    </div>
+                </div>
+
+                <!-- Player de áudio HTML5 com Google Drive -->
+                <audio class="audio-player" controls>
+                    <source src="https://drive.google.com/uc?export=download&id=1MMD4GmjYSmZdMHM05pmK_2OZdgW99_sC" type="audio/mpeg">
+                    Seu navegador não suporta o elemento de áudio.
+                </audio>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FORM SECTION ==================== -->
+    <section id="inscricao" class="section form-section">
+        <div class="container">
+            <h2 class="section-title">Garanta sua vaga!</h2>
+            <p class="section-subtitle">
+                Preencha o formulário abaixo e faça parte desta experiência transformadora. As vagas são limitadas!
+            </p>
+            <div class="form-container">
+                <div class="form-intro">
+                    <h3><i class="fas fa-clipboard-check"></i> Inscrição</h3>
+                    <p>Venha participar, experimentar e aprender a cantar. Aberto para todas as idades. Você faz parte do grupo cantando onde você estiver no Brasil. Saiba que você terá uma experiência diferente, estimulante, divertida e desafiadora. Esse projeto está ao seu alcance e foi feito para você. Não deixe passar essa chance de experimentar!<br><br><strong>IMPORTANTE:</strong> Não é necessária nenhuma experiência musical prévia.</p>
+                </div>
+
+                <!-- Google Form Incorporado -->
+                <div class="form-embed-container" style="margin-top: 2rem;">
+                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfC8-gm0cLJzsIQ50B18_9gpEYZt7GJWXzBXvfLVbX5PxwGcg/viewform?embedded=true" 
+                            width="100%" 
+                            height="900" 
+                            frameborder="0" 
+                            marginheight="0" 
+                            marginwidth="0"
+                            style="max-width: 900px; margin: 0 auto; display: block; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                        Carregando…
+                    </iframe>
+                </div>
+
+                <!-- Link alternativo para abrir em nova aba -->
+                <div class="form-button-container" style="margin-top: 2rem; text-align: center;">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfC8-gm0cLJzsIQ50B18_9gpEYZt7GJWXzBXvfLVbX5PxwGcg/viewform" class="btn btn-secondary" target="_blank" rel="noopener">
+                        <i class="fas fa-external-link-alt"></i> Abrir Formulário em Nova Aba
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MÚSICA&CONEXÃO</h3>
+                    <p>Energia que conecta mais pessoas através da música.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <a href="#sobre">Sobre o Projeto</a>
+                    <a href="#fases">Fases</a>
+                    <a href="#repertorio">Repertório</a>
+                    <a href="#inscricao">Inscrição</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-envelope"></i> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1d7e7273697c69725d70686e747e7c787e727378657c72337e7270337f6f">[email&#160;protected]</a></p>
+                    <p><i class="fas fa-phone"></i> (00) 0000-0000</p>
+                    <p><i class="fas fa-map-marker-alt"></i> São Paulo, SP</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Música & Conexão. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // ==================== MOBILE MENU TOGGLE ====================
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ==================== HEADER SCROLL EFFECT ====================
+        const header = document.querySelector('.header');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ==================== SMOOTH SCROLL FOR ANCHOR LINKS ====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ==================== INTERSECTION OBSERVER FOR SCROLL ANIMATIONS ====================
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observar todas as seções
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // ==================== CARD HOVER EFFECTS ====================
+        const cards = document.querySelectorAll('.about-card, .phase-card, .song-card');
+
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // ==================== SCROLL TO TOP BUTTON (OPTIONAL) ====================
+        // Descomente o código abaixo se quiser adicionar um botão "Voltar ao topo"
+        /*
+        const scrollTopBtn = document.createElement('button');
+        scrollTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+        scrollTopBtn.className = 'scroll-top-btn';
+        scrollTopBtn.style.cssText = `
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FF4500 0%, #FF6B35 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        `;
+
+        document.body.appendChild(scrollTopBtn);
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollTopBtn.style.display = 'flex';
+            } else {
+                scrollTopBtn.style.display = 'none';
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        scrollTopBtn.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+            this.style.boxShadow = '0 8px 20px rgba(255, 69, 0, 0.4)';
+        });
+
+        scrollTopBtn.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = '0 5px 15px rgba(255, 69, 0, 0.3)';
+        });
+        */
+
+        // ==================== CONSOLE LOG ====================
+        console.log('%c🎵 MÚSICA & CONEXÃO 🎵', 'color: #FF4500; font-size: 24px; font-weight: bold;');
+        console.log('%cLanding page carregada com sucesso!', 'color: #FF6B35; font-size: 14px;');
+    </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
